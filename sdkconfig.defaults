@@ -1,0 +1,20 @@
+# Flash-Größe passend zum ESP32-S3-DevKitC-1 N16R8 (16 MB)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# Eigene Partitionstabelle (OTA + LittleFS)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# CPU mit voller Geschwindigkeit
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# 1-ms-Tick für vTaskDelay
+CONFIG_FREERTOS_HZ=1000
+
+# HTTP-Server: lange Header (Captive-Portal-Anfragen von Handys)
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=1024
+
+# Task-Watchdog: hängt ein Kern länger als 5 s (z. B. Endlosschleife ohne
+# Pause), startet das Board neu statt nur eine Warnung auszugeben
+CONFIG_ESP_TASK_WDT_PANIC=y

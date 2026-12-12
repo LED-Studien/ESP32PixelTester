@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Tester</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pixel Tester</h1>
+    <span id="dev-name" class="muted"></span>
+  </header>
+
+  <main>
+    <!-- Gerät -->
+    <section class="card">
+      <h2>Gerät</h2>
+      <dl class="kv" id="info">
+        <dt>IC</dt><dd id="i-protocol">–</dd>
+        <dt>Farbreihenfolge</dt><dd id="i-order">–</dd>
+        <dt>Pixel</dt><dd id="i-pixels">–</dd>
+        <dt>Firmware</dt><dd id="i-version">–</dd>
+        <dt>Netzwerkname</dt><dd id="i-hostname">–</dd>
+        <dt>Laufzeit</dt><dd id="i-uptime">–</dd>
+        <dt>Freier Speicher</dt><dd id="i-heap">–</dd>
+        <dt>Letzter Neustart</dt><dd id="i-reset">–</dd>
+      </dl>
+    </section>
+
+    <!-- Konfiguration -->
+    <section class="card">
+      <h2>Konfiguration</h2>
+      <form id="cfg-form" autocomplete="off">
+        <label>IC-Typ
+          <select id="c-ic"></select>
+        </label>
+        <label>IC-Modus
+          <select id="c-mode"></select>
+          <span class="muted small" id="c-mode-hint"></span>
+        </label>        <label>Pixel-Anzahl
+          <input id="c-count" type="number" min="1" step="1" required>
+          <span class="muted small" id="c-count-hint"></span>
+        </label>
+        <label>Test-Modus
+          <select id="c-test"></select>
+        </label>
+        <label>Geschwindigkeit: <span id="c-speed-val">–</span>
+          <input id="c-speed" type="range" min="0.5" max="6" step="0.5" value="2">
+          <span class="muted small">für Farbwechsel, Farbmuster wandernd und Weiß-Lauflicht</span>
+        </label>
+        <label>Helligkeit: <span id="c-bright-val">–</span>
+          <input id="c-bright" type="range" min="10" max="100" step="5" value="25">
+          <span class="muted small">bei vielen Pixeln auf das Netzteil achten</span>
+        </label>
+        <button type="submit" id="btn-cfg">Übernehmen</button>
+        <span id="cfg-msg" class="small"></span>
+      </form>
+    </section>
+
+    <!-- Funktionen -->
+    <section class="card">
+      <h2>Funktionen</h2>
+      <h3>Pixel-Anzahl ermitteln</h3>
+      <p class="muted small">
+        Nur das Pixel mit der gewählten Nummer leuchtet weiß. Leuchtet das letzte Pixel
+        des Streifens, ist seine Nummer die Pixel-Anzahl. Der Testmodus pausiert so lange.
+      </p>
+      <div class="stepper">
+        <button type="button" id="loc-minus" class="secondary" aria-label="ein Pixel zurück">−</button>
+        <input id="loc-nr" type="number" min="1" step="1" inputmode="numeric" aria-label="Pixelnummer">
+        <button type="button" id="loc-plus" class="secondary" aria-label="ein Pixel weiter">+</button>
+      </div>
+      <input id="loc-slider" type="range" min="1" step="1" aria-label="Pixelnummer">
+      <p id="loc-state" class="small muted"></p>
+      <div class="buttons">
+        <button type="button" id="loc-start">Starten</button>
+        <button type="button" id="loc-stop" class="secondary">Beenden</button>
+        <button type="button" id="loc-take" class="secondary">Als Pixel-Anzahl übernehmen</button>
+      </div>
+
+      <hr>
+      <h3>Farbreihenfolge ermitteln</h3>
+      <p class="muted small" id="ord-help">
+        Die ersten Pixel zeigen nacheinander jeden Kanal einzeln. Tippe jeweils auf die
+        Farbe, die gerade leuchtet.
+      </p>
+      <p id="ord-state" class="small muted"></p>
+      <div id="ord-colors" class="colors hidden"></div>
+      <div id="ord-result" class="order-result hidden"></div>
+      <div class="buttons">
+        <button type="button" id="ord-start">Starten</button>
+        <button type="button" id="ord-stop" class="secondary">Abbrechen</button>
+      </div>
+    </section>
+
+    <!-- WLAN-Status -->
+    <section class="card">
+      <h2>WLAN</h2>
+      <dl class="kv">
+        <dt>Access Point</dt><dd id="w-ap">–</dd>
+        <dt>WLAN-Client</dt><dd id="w-sta">–</dd>
+      </dl>
+      <div id="w-apoff" class="hidden">
+        <p class="muted" id="w-apoff-text"></p>
+        <button id="btn-apoff" class="secondary">Access Point jetzt abschalten</button>
+      </div>
+    </section>
+
+    <!-- Test neuer Zugangsdaten -->
+    <section class="card hidden" id="test-card">
+      <h2>Verbindung</h2>
+      <div id="test-box"></div>
+    </section>
+
+    <!-- WLAN einrichten -->
+    <section class="card">
+      <h2>Mit WLAN verbinden</h2>
+      <button id="btn-scan" class="secondary">Netzwerke suchen</button>
+      <ul id="scan-list" class="scan-list"></ul>
+      <form id="wifi-form" autocomplete="off">
+        <label>Netzwerk (SSID)
+          <input id="f-ssid" type="text" maxlength="32" required>
+        </label>
+        <label>Passwort
+          <span class="pw">
+            <input id="f-pass" type="password" maxlength="64">
+            <button type="button" id="btn-showpw" class="link">anzeigen</button>
+          </span>
+        </label>
+        <button type="submit" id="btn-connect">Verbinden</button>
+      </form>
+      <p class="muted small">
+        Der Access Point bleibt während des Verbindungsaufbaus aktiv. Nach erfolgreicher
+        Verbindung wird hier die neue IP-Adresse angezeigt.
+      </p>
+      <hr>
+      <button id="btn-forget" class="danger">Gespeichertes WLAN vergessen</button>
+      <p class="muted small">
+        Alternativ: BOOT-Taste 10 s gedrückt halten.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="muted small" id="footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

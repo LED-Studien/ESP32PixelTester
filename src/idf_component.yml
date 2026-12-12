@@ -1,0 +1,7 @@
+## Externe ESP-IDF-Komponenten (werden beim Build automatisch geladen)
+dependencies:
+  idf: ">=5.0"
+  # mDNS: Tester im Netz unter <hostname>.local und als Dienst _pixeltester._tcp finden
+  espressif/mdns: "^1"
+  # LittleFS-Dateisystem für die Webseite
+  joltwallet/littlefs: "^1"
