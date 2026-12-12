@@ -16,6 +16,8 @@ Die Bildrate ist nebensächlich, wichtig sind ein zuverlässiges, datenblattgena
 | Plattform | [pioarduino](https://github.com/pioarduino/platform-espressif32) 55.03.313 |
 | Framework | ESP-IDF 5.5.6 (`framework = espidf`, ohne Arduino) |
 | Board | `esp32-s3-devkitc-1`, eingestellt auf 16 MB Flash (N16R8, PSRAM derzeit nicht genutzt) |
+| DATA-Pin | `GPIO 18`, für RMT-DMA-Ausgabe |
+
 
 ### Struktur
 
@@ -323,6 +325,10 @@ Möglichkeiten für 3000 Pixel an einem Ausgang:
 ---
 
 ## Hardware-Hinweise
+
+![Anschluss: ESP32-S3-DevKitC-1, Pegelwandler SN74AHCT1G125 und Pixel-Streifen](docs/schaltung.svg)
+
+Schaltungsskizze: GPIO 18 (J1-11) → Pegelwandler SN74AHCT1G125 (versorgt mit 5 V vom Board, J1-21) → 33–100 Ω → DIN des Streifens. Der Streifen hat ein eigenes Netzteil, die Masse von Board, Pegelwandler, Streifen und Netzteil ist verbunden.
 
 - **Pegelwandler:** Der ESP32 liefert 3,3 V, die Datenleitung der Pixel braucht 5 V. Vorgesehen ist ein Pegelwandler (z. B. 74HCT245 / 74AHCT125) oder bei langen Leitungen ein RS485-Treiber.
 - **Serienwiderstand** (ca. 33–100 Ω) in der Datenleitung nahe am Treiber.
